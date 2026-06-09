@@ -1,0 +1,50 @@
+def check(p1, p2):
+    if p1 == p2:
+        return 0
+    elif (p1 == 0 and p2 == 2) or (p1 == 1 and p2 == 0) or (p1 == 2 and p2 == 1):
+        return 1
+    else:
+        return 2
+
+def get_input(player):
+    while True:
+        try:
+            val = int(input(f"{player} (0=Stone, 1=Paper, 2=Scissors): "))
+            if val in [0, 1, 2]:
+                return val
+            else:
+                print("Invalid input! Please enter only 0, 1, or 2.")
+        except ValueError:
+            print("Invalid input! Please enter a number (0, 1, or 2).")
+
+s1 = 0
+s2 = 0
+
+while True:
+    p1 = get_input("P1")
+    p2 = get_input("P2")
+
+    r = check(p1, p2)
+
+    if r == 0:
+        print("Draw")
+    elif r == 1:
+        print("P1 wins this round")
+        s1 += 1
+    else:
+        print("P2 wins this round")
+        s2 += 1
+
+    print(f"Scores -> P1: {s1}, P2: {s2}")
+
+    choice = input("Do you want to continue? (y/n): ").lower()
+    if choice != 'y':
+        print("\nFinal Score:")
+        print(f"P1: {s1} | P2: {s2}")
+        if s1 > s2:
+            print("P1 is the Winner!")
+        elif s2 > s1:
+            print("P2 is the Winner!")
+        else:
+            print("It's a Tie!")
+        break
